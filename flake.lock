@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "docview-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798174354,
+        "narHash": "sha256-ZHGslXSyVDlWcR1C7fuEtiU1UbAXWO+8XX3XnsDOznE=",
+        "owner": "ahaan-shah",
+        "repo": "docview",
+        "rev": "08418b2ab919ae92e869f6f844d5014f347f99cf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ahaan-shah",
+        "ref": "main",
+        "repo": "docview",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1798352418,
+        "narHash": "sha256-HyxoX4B6qSi9OVwY6Pu7vbnonVWqjkEUvfUGelIZ3W8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "docview-src": "docview-src",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
