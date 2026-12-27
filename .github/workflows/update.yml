@@ -1,4 +1,4 @@
-name: Update DocView pins
+name: Update docview pins
 
 on:
   schedule:
@@ -52,5 +52,5 @@ jobs:
 
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update DocView pins'
+          git commit -m 'Update docview pins'
           git push origin "HEAD:refs/heads/$TARGET_BRANCH"

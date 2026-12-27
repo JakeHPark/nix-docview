@@ -1,5 +1,5 @@
 {
-  description = "Stable and unstable DocView packages for Nix";
+  description = "Stable and unstable docview packages for Nix";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";

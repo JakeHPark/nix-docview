@@ -1,6 +1,6 @@
-# DocView for Nix
+# docview for Nix
 
-This flake packages [DocView](https://github.com/ahaan-shah/docview) for
+This flake packages [docview](https://github.com/ahaan-shah/docview) for
 `x86_64-linux` and `aarch64-linux`.
 
 - `docview` installs the latest stable release and is the default package.
@@ -45,4 +45,4 @@ changes. The workflow also supports manual dispatch.
 ## License
 
 The flake and update tooling are licensed under the [MIT License](LICENSE).
-DocView and its dependencies are covered by their upstream licenses.
+docview and its dependencies are covered by their upstream licenses.

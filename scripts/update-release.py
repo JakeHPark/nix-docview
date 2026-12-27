@@ -30,7 +30,7 @@ def main():
     pin = {"tag": release["tag_name"], "hashes": hashes}
     path = Path(__file__).resolve().parents[1] / "release.json"
     path.write_text(json.dumps(pin, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Latest DocView release is {pin['tag']}")
+    print(f"Latest docview release is {pin['tag']}")
 
 
 if __name__ == "__main__":

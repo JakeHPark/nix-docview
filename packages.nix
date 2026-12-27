@@ -24,7 +24,7 @@ let
       qt6.qtwayland
       qt6.qtwebengine
     ];
-    # DocView loads Qt WebEngine on demand for HTML documents.
+    # docview loads Qt WebEngine on demand for HTML documents.
     qtWrapperArgs = [
       "--prefix"
       "LD_LIBRARY_PATH"
