@@ -7,10 +7,13 @@ let
   inherit (pkgs) lib qt6;
   release = lib.importJSON ./release.json;
   system = pkgs.stdenv.hostPlatform.system;
+  wrapQtAppsHook = qt6.wrapQtAppsHook.override {
+    makeBinaryWrapper = pkgs.makeWrapper;
+  };
 
   installAssets = desktopFile: icon: ''
-    install -Dm644 "${desktopFile}" "$out/share/applications/docview.desktop"
-    substituteInPlace "$out/share/applications/docview.desktop" \
+    install -Dm644 "${desktopFile}" "$out/share/applications/dev.docview.app.desktop"
+    substituteInPlace "$out/share/applications/dev.docview.app.desktop" \
       --replace-fail 'Exec=docview ' "Exec=$out/bin/docview "
     install -Dm644 "${icon}" "$out/share/icons/hicolor/scalable/apps/docview.svg"
     install -Dm644 LICENSE "$out/share/licenses/docview/LICENSE"
@@ -31,6 +34,28 @@ let
       ":"
       (lib.makeLibraryPath [ qt6.qtwebengine ])
     ];
+    # Upstream excludes NVIDIA to keep hybrid laptops from waking the discrete GPU.
+    # Allow NVIDIA when it is the only accessible rendering device.
+    preFixup = ''
+      qtWrapperArgs+=(--run '
+        if [[ ! -v VK_LOADER_DRIVERS_DISABLE ]]; then
+          docviewNvidiaOnly=false
+          for docviewRenderNode in /dev/dri/renderD*; do
+            [[ -c "$docviewRenderNode" && -r "$docviewRenderNode" && -w "$docviewRenderNode" ]] || continue
+            docviewDriver="/sys/class/drm/''${docviewRenderNode##*/}/device/driver"
+            if [[ "$docviewDriver" -ef /sys/bus/pci/drivers/nvidia ]]; then
+              docviewNvidiaOnly=true
+            else
+              docviewNvidiaOnly=false
+              break
+            fi
+          done
+          if "$docviewNvidiaOnly"; then
+            export VK_LOADER_DRIVERS_DISABLE="*lvp*"
+          fi
+        fi
+      ')
+    '';
     meta = {
       description = "Fast, low-memory PDF and HTML viewer for Linux";
       homepage = "https://github.com/ahaan-shah/docview";
@@ -52,7 +77,7 @@ in
       };
       nativeBuildInputs = [
         pkgs.autoPatchelfHook
-        qt6.wrapQtAppsHook
+        wrapQtAppsHook
       ];
       buildInputs = common.buildInputs ++ [ pkgs.stdenv.cc.cc.lib ];
       dontBuild = true;
@@ -80,7 +105,7 @@ in
       nativeBuildInputs = [
         pkgs.pkg-config
         qt6.qtbase
-        qt6.wrapQtAppsHook
+        wrapQtAppsHook
       ];
       checkInputs = [ pkgs.pango ];
       postInstall = installAssets "packaging/docview.desktop" "logos/pdf-viewer-blue.svg";
